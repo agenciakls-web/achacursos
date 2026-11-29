@@ -4,7 +4,7 @@ import PaginationElement from '@/app/Parts/Utils/Pagination'
 import { getCatalogProducts } from '@/lib/catalog'
 import { SearchParams } from '../Types/searchParams'
 
-export default async function ListData({ categorySlug, searchParams }: { categorySlug: string; searchParams?: Promise<SearchParams> }) {
+export default async function ListData({ categorySlug, searchParams, basePath }: { categorySlug?: string; searchParams?: Promise<SearchParams>; basePath?: string }) {
     const resolvedSearchParams = searchParams ? await searchParams : {}
     const requestedPage = Number(resolvedSearchParams.page ?? 1)
     const page = Number.isFinite(requestedPage) && requestedPage > 0 ? Math.floor(requestedPage) : 1
@@ -40,7 +40,7 @@ export default async function ListData({ categorySlug, searchParams }: { categor
             {data.products.map((product) => <ProductList key={product.id} content={product} />)}
             <div className="col-span-full">
                 <PaginationElement
-                    basePath={`/${categorySlug}`}
+                    basePath={basePath ?? `/${categorySlug ?? 'pesquisa'}`}
                     countTotal={data.countTotal}
                     pageCurrent={data.pageCurrent}
                     quantityPerPage={data.quantityPerPage}
