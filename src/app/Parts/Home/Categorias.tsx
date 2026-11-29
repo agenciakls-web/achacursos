@@ -1,37 +1,50 @@
 import Link from 'next/link'
+import { ArrowUpRight, BookOpen, Briefcase, GraduationCap, MapPin, MonitorPlay, type LucideIcon } from 'lucide-react'
+import { getProductCategories } from '@/lib/catalog'
 
-const categories = [
-    { title: 'Cursos online', description: 'Aprenda de qualquer lugar', href: '/cursos', image: 'bg-categoria-1' },
-    { title: 'E-books', description: 'Conhecimento para levar', href: '/ebooks', image: 'bg-categoria-2' },
-    { title: 'Presenciais', description: 'Experiências na prática', href: '/presenciais', image: 'bg-categoria-3' },
-    { title: 'Faculdade', description: 'Sua formação começa aqui', href: '/faculdade', image: 'bg-categoria-4' },
-]
+const categoryIcons: Record<string, LucideIcon> = {
+    cursos: MonitorPlay,
+    presenciais: MapPin,
+    ebooks: BookOpen,
+    faculdade: GraduationCap,
+    profissao: Briefcase,
+}
 
-export default function Categorias() {
+export default async function Categorias() {
+    const categories = await getProductCategories()
+
     return (
-        <section className="mx-auto max-w-7xl px-4 py-6 sm:px-6 md:py-10" id="categorias" aria-labelledby="categories-heading">
+        <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6 md:py-12" id="categorias" aria-labelledby="categories-heading">
             <div className="mb-6 flex flex-col gap-2 sm:mb-8 sm:flex-row sm:items-end sm:justify-between">
                 <div>
-                    <p className="text-xs font-bold uppercase tracking-[0.16em] text-accent">Escolha seu caminho</p>
+                    <p className="text-xs font-bold uppercase tracking-[0.16em] text-accent">Encontre seu formato</p>
                     <h2 id="categories-heading" className="mt-2 text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl">Aprenda do seu jeito</h2>
                 </div>
-                <p className="max-w-md text-sm leading-6 text-muted-foreground">Explore diferentes formatos e encontre o que combina com seus objetivos.</p>
+                <p className="max-w-md text-sm leading-6 text-muted-foreground">Explore as opções e escolha a formação que combina com seus próximos passos.</p>
             </div>
-            <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-                {categories.map((category) => (
-                    <Link
-                        key={category.href}
-                        href={category.href}
-                        className={`group relative flex min-h-40 overflow-hidden rounded-2xl bg-cover bg-center p-4 text-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 sm:min-h-56 sm:rounded-3xl sm:p-6 ${category.image}`}
-                    >
-                        <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-slate-950/10 transition-colors group-hover:from-slate-950/90" />
-                        <span className="relative mt-auto">
-                            <span className="block text-sm font-bold uppercase tracking-wide sm:text-lg">{category.title}</span>
-                            <span className="mt-1 hidden text-xs text-white/80 sm:block">{category.description}</span>
-                        </span>
-                        <span aria-hidden="true" className="relative ml-auto mt-auto text-xl transition-transform group-hover:translate-x-1 group-hover:-translate-y-1">↗</span>
-                    </Link>
-                ))}
+            <div className="grid gap-3 sm:grid-cols-2 sm:gap-4 xl:grid-cols-5">
+                {categories.map((category) => {
+                    const Icon = categoryIcons[category.slug] ?? BookOpen
+
+                    return (
+                        <Link
+                            key={category.id}
+                            href={`/${category.slug}`}
+                            className="group flex min-h-44 flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/25 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 sm:min-h-48 sm:rounded-3xl sm:p-6"
+                        >
+                            <span className="flex items-start justify-between gap-3">
+                                <span className="inline-flex size-12 items-center justify-center rounded-2xl bg-secondary text-primary transition-colors group-hover:bg-primary group-hover:text-white">
+                                    <Icon aria-hidden="true" className="size-5" strokeWidth={1.8} />
+                                </span>
+                                <ArrowUpRight aria-hidden="true" className="size-5 text-slate-400 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary" />
+                            </span>
+                            <span className="mt-auto pt-6">
+                                <span className="block text-base font-bold text-slate-900">{category.title}</span>
+                                <span className="mt-1 block text-sm leading-5 text-muted-foreground">{category.description}</span>
+                            </span>
+                        </Link>
+                    )
+                })}
             </div>
         </section>
     )

@@ -4,7 +4,7 @@ import ProdutosTags from '@/app/Parts/cursos/produtosTags'
 import ProdutosPesquisa from '@/app/Parts/cursos/produtosPesquisa'
 import ListData from '@/app/Parts/cursos/listData'
 import { LoadingCursos, LoadingRecentes, LoadingTags } from '@/app/Parts/Utils/loading'
-import { Params, SearchParams } from '@/app/Parts/Types/searchParams'
+import { SearchParams } from '@/app/Parts/Types/searchParams'
 import BannerTitle from '@/app/Parts/estrutura/BannerTitle'
 
 export const metadata = {
@@ -12,7 +12,7 @@ export const metadata = {
     description: 'Encontre cursos online para desenvolver novas habilidades e avançar na carreira.',
 }
 
-export default function Page({ params, searchParams }: { params: Promise<Params>, searchParams: Promise<SearchParams> }) {
+export default function Page({ searchParams }: { searchParams: Promise<SearchParams> }) {
     return (
         <>
             <BannerTitle Title="Cursos online" Description="Encontre uma formação que combine com seus objetivos e aprenda no seu próprio ritmo." />
@@ -24,7 +24,7 @@ export default function Page({ params, searchParams }: { params: Promise<Params>
                 </aside>
                 <div className="min-w-0">
                     <Suspense fallback={<LoadingCursos />}>
-                        <ListData params={params} searchParams={searchParams} />
+                        <ListData categorySlug="cursos" searchParams={searchParams} />
                     </Suspense>
                 </div>
             </div>

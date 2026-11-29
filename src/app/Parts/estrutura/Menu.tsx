@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faWhatsapp } from '@fortawesome/free-brands-svg-icons'
 import { faCircleQuestion } from '@fortawesome/free-regular-svg-icons'
-import { faBars, faMagnifyingGlass, faXmark } from '@fortawesome/free-solid-svg-icons'
+import { Menu as MenuIcon, Search, X } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
@@ -25,6 +25,11 @@ export default function Menu() {
     const [menuOpen, setMenuOpen] = useState(false)
     const [searchOpen, setSearchOpen] = useState(false)
 
+    const closeMenu = () => {
+        setMenuOpen(false)
+        setSearchOpen(false)
+    }
+
     const renderNavigation = (mobile = false) => (
         <ul className={mobile ? 'flex flex-col gap-1 py-2' : 'flex items-center gap-1'}>
             {navigation.map(({ title, href }) => {
@@ -34,7 +39,7 @@ export default function Menu() {
                         <Link
                             href={href}
                             aria-current={active ? 'page' : undefined}
-                            onClick={() => setMenuOpen(false)}
+                            onClick={closeMenu}
                             className={`block rounded-full px-4 py-2.5 text-sm font-semibold transition-colors ${active ? 'bg-secondary text-primary' : 'text-slate-600 hover:bg-slate-100 hover:text-primary'}`}
                         >
                             {title}
@@ -57,7 +62,7 @@ export default function Menu() {
                         <SearchBar />
                     </div>
 
-                    <div className="ml-auto hidden items-center gap-5 md:flex">
+                    <div className="ml-auto hidden items-center gap-5 xl:flex">
                         <Link href="/duvidas" className="flex items-center gap-2 text-sm font-medium text-slate-600 transition-colors hover:text-primary">
                             <FontAwesomeIcon icon={faCircleQuestion} className="text-primary" />
                             <span>Dúvidas</span>
@@ -68,43 +73,59 @@ export default function Menu() {
                         </Link>
                     </div>
 
-                    <div className="ml-auto flex items-center gap-2 md:hidden">
+                    <div className="ml-auto flex items-center gap-2 xl:hidden">
                         <button
                             type="button"
                             aria-label={searchOpen ? 'Fechar busca' : 'Abrir busca'}
                             aria-expanded={searchOpen}
+                            aria-controls="mobile-search"
                             onClick={() => {
                                 setSearchOpen((open) => !open)
                                 setMenuOpen(false)
                             }}
-                            className="inline-flex size-10 items-center justify-center rounded-full text-primary transition-colors hover:bg-secondary"
+                            className="inline-flex size-10 items-center justify-center rounded-full text-primary transition-colors hover:bg-secondary md:hidden"
                         >
-                            <FontAwesomeIcon icon={searchOpen ? faXmark : faMagnifyingGlass} />
+                            {searchOpen ? <X aria-hidden="true" className="size-5" /> : <Search aria-hidden="true" className="size-5" />}
                         </button>
                         <button
                             type="button"
                             aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'}
                             aria-expanded={menuOpen}
-                            onClick={() => setMenuOpen((open) => !open)}
+                            aria-controls="mobile-navigation"
+                            onClick={() => {
+                                setMenuOpen((open) => !open)
+                                setSearchOpen(false)
+                            }}
                             className="inline-flex size-10 items-center justify-center rounded-full bg-secondary text-primary transition-colors hover:bg-secondary/80"
                         >
-                            <FontAwesomeIcon icon={menuOpen ? faXmark : faBars} />
+                            {menuOpen ? <X aria-hidden="true" className="size-5" /> : <MenuIcon aria-hidden="true" className="size-5" />}
                         </button>
                     </div>
                 </div>
 
                 {searchOpen && (
-                    <div className="border-t border-slate-100 py-4 md:hidden">
+                    <div id="mobile-search" className="border-t border-slate-100 py-4 md:hidden">
                         <SearchBar />
                     </div>
                 )}
             </div>
 
             <nav aria-label="Navegação principal" className="border-t border-slate-100">
-                <div className="mx-auto hidden max-w-7xl px-4 sm:px-6 lg:block">
+                <div className="mx-auto hidden max-w-7xl px-4 sm:px-6 xl:block">
                     {renderNavigation()}
                 </div>
-                {menuOpen && <div className="mx-auto max-w-7xl px-4 pb-4 sm:px-6 lg:hidden">{renderNavigation(true)}</div>}
+                {menuOpen && (
+                    <div id="mobile-navigation" className="mx-auto max-w-7xl px-4 pb-4 sm:px-6 xl:hidden">
+                        {renderNavigation(true)}
+                        <div className="flex flex-wrap gap-2 border-t border-slate-100 pt-3">
+                            <Link href="/duvidas" onClick={closeMenu} className="rounded-full px-4 py-2.5 text-sm font-semibold text-slate-600 transition-colors hover:bg-slate-100 hover:text-primary">Dúvidas</Link>
+                            <Link href="/contato" onClick={closeMenu} className="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary/90">
+                                <FontAwesomeIcon icon={faWhatsapp} />
+                                Fale conosco
+                            </Link>
+                        </div>
+                    </div>
+                )}
             </nav>
         </header>
     )
