@@ -1,100 +1,71 @@
-import Image from 'next/image';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faTag } from '@fortawesome/free-solid-svg-icons';
+import Image from 'next/image'
+import Link from 'next/link'
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { faTag } from '@fortawesome/free-solid-svg-icons'
 
 export default function ProductSingleContent({ data }: any) {
     return (
-        <>
-            <div className="flex justify-between">
-                <div>
-                    <h1 className="text-xl lg:text-2xl xl:text-3xl font-semibold text-blue-500">{data.title}</h1>
-                    <p className="text-sm lg:text-base xl:text-lg font-medium text-gray-500">{data.subtitle}</p>
-                    <dl className="my-4 text-xs font-medium flex items-center">
-                        <dt className="sr-only">Location</dt>
-                        <dd className="flex items-center">
-                            <FontAwesomeIcon icon={faTag} className='h-4 w-4 text-xs mr-1 text-blue-500' />
-                            {data.category.title}
-                            <div className="mx-2 float-left">
-                                <button type="button" className="bg-blue-500 text-white text-xs py-2 px-2 rounded-md">
-                                    Conhecer o curso
-                                </button>
-                            </div>
-                        </dd>
-                    </dl>
-                </div>
-                <div className="text-right block items-center my-2">
-                    <p className="text-xs md:text-sm uppercase font-medium text-gray-500 text-center">
-                        <span className="hidden sm:block">Está com dúvida?</span>
-                        <span className="block sm:hidden">Dúvidas?</span>
+        <article>
+            <header className="mb-7 flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
+                <div className="min-w-0">
+                    <p className="mb-3 inline-flex items-center gap-2 rounded-full bg-secondary px-3 py-1.5 text-xs font-bold uppercase tracking-wide text-primary">
+                        <FontAwesomeIcon icon={faTag} /> {data.category?.title}
                     </p>
-                    <a href="/contato">
-                        <button type="button" className="bg-blue-500 hover:bg-blue-600 text-gray-100 font-medium rounded-full my-2 py-2 px-4 block text-xs md:text-sm mx-auto uppercase">
-                            <span className="hidden sm:block">Fale Conosco</span>
-                            <span className="block sm:hidden">Contato</span>
-                        </button>
-                    </a>
+                    <h1 className="text-3xl font-bold leading-tight tracking-tight text-slate-950 sm:text-4xl">{data.title}</h1>
+                    <p className="mt-3 text-base leading-7 text-muted-foreground sm:text-lg">{data.subtitle}</p>
                 </div>
+                <div className="flex shrink-0 items-center gap-3 sm:flex-col sm:items-end">
+                    <p className="text-sm font-medium text-muted-foreground">Precisa de ajuda?</p>
+                    <Link href="/contato" className="inline-flex items-center justify-center rounded-full border border-primary/20 px-4 py-2 text-sm font-semibold text-primary transition-colors hover:bg-secondary">Fale conosco</Link>
+                </div>
+            </header>
+
+            <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1.7fr)_minmax(280px,0.8fr)] lg:gap-8">
+                <div className="min-w-0">
+                    <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
+                        <Image src={`/img/${data.image}`} width={1080} height={680} alt={data.title || 'Imagem do curso'} className="aspect-[16/9] w-full object-cover" />
+                    </div>
+                    <section className="mt-7 rounded-3xl border border-slate-200 bg-white p-5 sm:p-7" aria-labelledby="course-description-heading">
+                        <p className="text-xs font-bold uppercase tracking-[0.16em] text-accent">Detalhes da formação</p>
+                        <h2 id="course-description-heading" className="mt-2 text-2xl font-bold text-slate-950">Sobre o curso</h2>
+                        <div className="mt-4 whitespace-pre-line text-sm leading-7 text-muted-foreground sm:text-base">{data.description}</div>
+                    </section>
+                    {data.video && (
+                        <section className="mt-6 rounded-3xl border border-slate-200 bg-white p-5 sm:p-7" aria-labelledby="course-video-heading">
+                            <h2 id="course-video-heading" className="mb-4 text-2xl font-bold text-slate-950">Conheça o curso</h2>
+                            <iframe className="aspect-video w-full rounded-2xl" src={`https://www.youtube.com/embed/${data.video}`} title={`Vídeo de apresentação: ${data.title}`} allowFullScreen />
+                        </section>
+                    )}
+                </div>
+
+                <aside className="flex flex-col gap-5 lg:sticky lg:top-36">
+                    <section className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm" aria-labelledby="course-price-heading">
+                        <div className="bg-slate-950 px-6 py-5 text-white">
+                            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-white/65">Invista no seu próximo passo</p>
+                            <h2 id="course-price-heading" className="mt-2 text-xl font-bold leading-snug">{data.title}</h2>
+                        </div>
+                        <div className="p-6">
+                            {data.price && <p className="text-sm text-muted-foreground">De <del>R$ {data.price}</del></p>}
+                            <p className="mt-1 text-3xl font-bold text-primary">R$ {data.price_discount}</p>
+                            <div className="mt-5 flex flex-col gap-3">
+                                <button type="button" className="inline-flex w-full items-center justify-center rounded-full bg-accent px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-accent/90">Conhecer o curso</button>
+                                <button type="button" className="inline-flex w-full items-center justify-center rounded-full bg-primary px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-primary/90">Comprar</button>
+                            </div>
+                        </div>
+                    </section>
+                    <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm" aria-labelledby="course-info-heading">
+                        <h2 id="course-info-heading" className="text-lg font-bold text-slate-950">Informações</h2>
+                        <dl className="mt-4 flex flex-col gap-3 text-sm">
+                            <div className="flex flex-col gap-1 border-b border-slate-100 pb-3">
+                                <dt className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Categoria</dt>
+                                <dd className="font-medium text-slate-800">{data.category?.title || '—'}</dd>
+                            </div>
+                            {data.tag?.title && <div className="flex flex-col gap-1 border-b border-slate-100 pb-3"><dt className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Tema</dt><dd className="font-medium text-slate-800">{data.tag.title}</dd></div>}
+                            {data.sector?.title && <div className="flex flex-col gap-1"><dt className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Modalidade</dt><dd className="font-medium text-slate-800">{data.sector.title}</dd></div>}
+                        </dl>
+                    </section>
+                </aside>
             </div>
-            <div className="flex flex-wrap">
-                <div className="w-full md:w-2/3">
-                    <div className="">
-                        <Image src={"/img/" + data.image} width={1080} height={500} alt="" className="w-full aspect-[16/8] overflow-hidden object-cover rounded-xl" />
-                    </div>
-                    <div className="py-4 text-base text-gray-500">
-                        <h3 className="text-blue-500 my-2 text-lg lg:text-xl xl:text-2xl font-open">Sobre o Curso</h3>
-                        {data.description}
-                    </div>
-                    {
-                        data.video ? (
-                            <div className="py-4 text-base text-gray-500">
-                                <h3 className="text-blue-500 my-2 text-lg lg:text-xl xl:text-2xl font-open">Vídeo</h3>
-                                <iframe className="w-full aspect-video rounded-xl md:rounded-2xl lazyloaded" src={"https://www.youtube.com/embed/" + data.video} title="YouTube video player"></iframe>
-                            </div>
-                        ) : null
-                    }
-                </div>
-                <div className="w-full md:w-1/3">
-                    <div className="md:px-2 pb-6">
-                        <div className="rounded-xl h-full overflow-hidden shadow-lg shadow-gray-300">
-                            <div className="px-6 py-4">
-                                <div className="">
-                                    <div className="py-3">
-                                        <h4 className="text-lg text-orange uppercase">{data.title}</h4>
-                                        <p className="text-sm my-1 text-blue-500 "><del>R$ {data.price}</del></p>
-                                        <h3 className="text-2xl text-blue-500 font-medium uppercase">R$ {data.price_discount}</h3>
-                                    </div>
-                                </div>
-                                <button type="button" className="bg-red-700 hover:bg-red-800 text-gray-100 font-medium rounded-full my-4 py-2 px-4 block text-lg mx-auto uppercase w-4/5">Conhecer o Curso</button>
-                                <button type="button" className="bg-blue-500 hover:bg-blue-600 text-gray-100 font-medium rounded-full my-4 py-2 px-4 block text-lg mx-auto uppercase w-4/5">Comprar</button>
-                            </div>
-                        </div>
-                    </div>
-                    <div className="md:px-2 pb-6">
-                        <div className="rounded-xl h-full overflow-hidden shadow-lg shadow-gray-300">
-                            <div className="px-6 py-4">
-                                <h3 className="text-blue-500 my-2 text-lg lg:text-xl xl:text-2xl font-open">Informações</h3>
-                                <div className="grid grid-cols-2 text-gray-500 text-sm">
-                                    <div className="py-1"><strong>Categoria: </strong>{data.category.title}</div>
-                                    <div className="py-1"><strong>Tag: </strong>{data.tag.title}</div>
-                                    <div className="py-1"><strong>Tipo: </strong>{data.sector.title}</div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div className="md:px-2 pb-6">
-                        <div className="rounded-xl h-full overflow-hidden shadow-lg shadow-gray-300">
-                            <div className="px-6 py-4">
-                                <h3 className="text-blue-500 my-2 text-lg lg:text-xl xl:text-2xl font-open">O que você vai aprender?</h3>
-                                <div className="grid grid-cols-2 text-gray-500 text-sm">
-                                    <div className="py-1">Água</div>
-                                    <div className="py-1">Banheiro de empregada</div>
-                                    <div className="py-1">Churrasqueira</div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </>
+        </article>
     )
 }

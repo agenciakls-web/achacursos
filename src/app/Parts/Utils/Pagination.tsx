@@ -17,7 +17,7 @@ export default async function PaginationElement({ params, countTotal, pageCurren
     const preLink = (resolvedParams.slug) ? "/tag/" + resolvedParams.slug + "/p/" : "/blog/p/";
     if (quantityPage > 1) {
         return (
-            <Pagination className='text-blue-500 my-4'>
+            <Pagination className='my-8 text-primary'>
                 <PaginationContent>
                     {
                         pageCurrent > 1 ? (

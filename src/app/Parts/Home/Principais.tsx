@@ -1,48 +1,60 @@
-import ProductHighlight from "@/app/Parts/Components/ProductHighlight"
-import axios from "axios";
-import { Suspense } from "react";
-import { LoadingCursos } from "@/app/Parts/Utils/loading";
-import Link from "next/link";
+import ProductHighlight from '@/app/Parts/Components/ProductHighlight'
+import axios from 'axios'
+import { Suspense } from 'react'
+import { LoadingCursos } from '@/app/Parts/Utils/loading'
+import Link from 'next/link'
 
 async function GetData() {
-    const res = await axios.get(process.env.local_api + "cursos/recentes");
-    if (!res.status) { throw new Error('Houve um erro ao tentar buscar os dados'); }
+    let courses: any[] = []
+    let hasError = false
+
+    try {
+        const response = await axios.get(process.env.local_api + 'cursos/recentes')
+        courses = Array.isArray(response.data) ? response.data : []
+    } catch {
+        hasError = true
+    }
+
+    if (courses.length === 0) {
+        return (
+            <div role="status" className="rounded-2xl border border-slate-200 bg-slate-50 px-6 py-8 text-center">
+                <p className="font-semibold text-slate-800">{hasError ? 'Não foi possível carregar os cursos agora.' : 'Nenhum curso disponível no momento.'}</p>
+                {hasError && <p className="mt-1 text-sm text-muted-foreground">Tente novamente em instantes.</p>}
+            </div>
+        )
+    }
+
     return (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {
-                res.data.map((curso: any) => (
-                    <ProductHighlight key={curso.id} content={curso} />
-                ))
-            }
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {courses.map((curso: any) => <ProductHighlight key={curso.id} content={curso} />)}
         </div>
     )
 }
 
-function Principais() {
+export default function Principais() {
     return (
-        <section className="my-8" id="destaque-principais">
+        <section className="bg-white py-10 md:py-16" id="destaque-principais" aria-labelledby="popular-heading">
             <div className="container mx-auto px-4">
-                <div className="flex justify-center">
-                    <div className="bg-gray-100 py-3 px-6 my-3 rounded-xl sm:rounded-full uppercase font-semibold text-orange">
-                        <div className="flex flex-col sm:flex-row items-center text-sm lg:text-base text-center">
-                            <Link href="/cursos" className="py-1 sm:py-0 px-4">CURSOS ONLINE</Link>
-                            <hr className="h-[1px] w-full sm:w-[1px] sm:h-6 my-1 sm:my-0 bg-gray-300 border-gray-300 border border-solid rounded-full" />
-                            <Link href="/presenciais" className="py-1 sm:py-0 px-4">PRESENCIAL</Link>
-                            <hr className="h-[1px] w-full sm:w-[1px] sm:h-6 my-1 sm:my-0 bg-gray-300 border-gray-300 border border-solid rounded-full" />
-                            <Link href="/ebooks" className="py-1 sm:py-0 px-4">E-BOOK</Link>
-                        </div>
+                <div className="mb-7 flex flex-col gap-4 sm:mb-9 sm:flex-row sm:items-end sm:justify-between">
+                    <div>
+                        <p className="text-xs font-bold uppercase tracking-[0.16em] text-accent">Inspire-se</p>
+                        <h2 id="popular-heading" className="mt-2 text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl">Destaques da semana</h2>
                     </div>
+                    <nav aria-label="Categorias de cursos" className="flex flex-wrap gap-2">
+                        <Link href="/cursos" className="rounded-full bg-secondary px-4 py-2 text-xs font-semibold text-primary transition-colors hover:bg-primary hover:text-white sm:text-sm">Cursos online</Link>
+                        <Link href="/presenciais" className="rounded-full bg-secondary px-4 py-2 text-xs font-semibold text-primary transition-colors hover:bg-primary hover:text-white sm:text-sm">Presenciais</Link>
+                        <Link href="/ebooks" className="rounded-full bg-secondary px-4 py-2 text-xs font-semibold text-primary transition-colors hover:bg-primary hover:text-white sm:text-sm">E-books</Link>
+                    </nav>
                 </div>
                 <Suspense fallback={<LoadingCursos />}>
                     <GetData />
                 </Suspense>
-                <div className="w-full">
-                    <Link href="/cursos">
-                        <button type="button" className="bg-blue-500 hover:bg-blue-600 text-gray-100 font-medium rounded-full my-4 py-2 px-16 block text-lg mx-auto uppercase">VER MAIS</button>
+                <div className="mt-8 text-center">
+                    <Link href="/cursos" className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-primary/90">
+                        Explorar catálogo <span aria-hidden="true">→</span>
                     </Link>
                 </div>
             </div>
         </section>
-    );
+    )
 }
-export default Principais;

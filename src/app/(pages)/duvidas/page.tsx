@@ -1,11 +1,16 @@
 import Duvidas from '@/app/Parts/Components/Duvidas'
+import BannerTitle from '@/app/Parts/estrutura/BannerTitle'
+
+export const metadata = {
+    title: 'Dúvidas frequentes',
+    description: 'Encontre respostas sobre cursos, compras, acesso e suporte no Acha Cursos.',
+}
 
 export default function Page() {
     return (
-        <>
-            <h3 className="my-2 font-medium text-2xl font-open uppercase text-blue-500">Dúvidas Frequentes</h3>
-            <h4 className="font-reading text-lg mb-4">Tire todas as suas dúvidas abaixo!</h4>
+        <div className="mx-auto max-w-4xl">
+            <BannerTitle Title="Dúvidas frequentes" Description="Respostas rápidas para ajudar você a encontrar e escolher seu próximo curso." />
             <Duvidas />
-        </>
+        </div>
     )
 }

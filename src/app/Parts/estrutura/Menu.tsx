@@ -1,148 +1,111 @@
 'use client'
-import React, { useEffect, useState } from 'react';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faWhatsapp } from '@fortawesome/free-brands-svg-icons';
-import { faCircleQuestion } from '@fortawesome/free-regular-svg-icons';
-import SearchBar from './SearchBar';
 
-import ImgLogo from "../../../../public/img/logo.png"
-import ImgLogoWhite from "../../../../public/img/logo-white.png"
-import Image from 'next/image';
-import Link from 'next/link';
-import { faMagnifyingGlass, faXmark } from '@fortawesome/free-solid-svg-icons';
-import { usePathname } from 'next/navigation';
+import { useState } from 'react'
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { faWhatsapp } from '@fortawesome/free-brands-svg-icons'
+import { faCircleQuestion } from '@fortawesome/free-regular-svg-icons'
+import { faBars, faMagnifyingGlass, faXmark } from '@fortawesome/free-solid-svg-icons'
+import Image from 'next/image'
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'
+import SearchBar from './SearchBar'
+import ImgLogo from '../../../../public/img/logo.png'
 
-interface menuType {
-    title: string;
-    link: string;
-};
+const navigation = [
+    { title: 'Início', href: '/' },
+    { title: 'Cursos online', href: '/cursos' },
+    { title: 'E-books', href: '/ebooks' },
+    { title: 'Presenciais', href: '/presenciais' },
+    { title: 'Faculdade', href: '/faculdade' },
+    { title: 'Por profissão', href: '/profissao' },
+]
 
-const Menu = () => {
+export default function Menu() {
+    const pathname = usePathname()
+    const [menuOpen, setMenuOpen] = useState(false)
+    const [searchOpen, setSearchOpen] = useState(false)
 
-    const namePath = usePathname();
-    const menuFlutuante = (namePath == "/") ? " absolute " : "";
-
-    const [menuActive, setMenuActive] = useState('');
-    const [menuNavigation, setMenuNavigation] = useState('-right-full');
-    const [menuSearchBar, setMenuSearchBar] = useState('-left-full');
-    
-    const [width, setWidth] = useState(0);
-    const handleResize = () => setWidth(window.innerWidth);
-
-    const menuBurger = () => {
-        var currentActive = (menuActive == '') ? 'is-active' : '';
-        var currentNavigation = (menuActive == '') ? 'right-0' : '-right-full';
-        setMenuActive(currentActive);
-        setMenuNavigation(currentNavigation);
-        console.log(menuActive);
-        console.log(currentActive);
-        !menuActive ? (document.body.style.overflow = 'hidden') : (document.body.style.overflow = 'auto');
-    }
-    const menuSearch = () => {
-        var searchStatus = (menuSearchBar == '-left-full') ? 'left-0' : '-left-full';
-        setMenuSearchBar(searchStatus);
-        menuSearchBar != '-left-full' ? (document.body.style.overflow = 'hidden') : (document.body.style.overflow = 'auto');
-    }
-
-    useEffect(() => {
-      window.addEventListener('resize', handleResize);
-      if (width >= 768) { document.body.style.overflow = 'auto'; }
-      else { menuActive == '' && menuSearchBar == '-left-full' ? document.body.style.overflow = 'auto' :  document.body.style.overflow = 'hidden'; }
-    }, [handleResize]);
+    const renderNavigation = (mobile = false) => (
+        <ul className={mobile ? 'flex flex-col gap-1 py-2' : 'flex items-center gap-1'}>
+            {navigation.map(({ title, href }) => {
+                const active = href === '/' ? pathname === '/' : pathname.startsWith(href)
+                return (
+                    <li key={href}>
+                        <Link
+                            href={href}
+                            aria-current={active ? 'page' : undefined}
+                            onClick={() => setMenuOpen(false)}
+                            className={`block rounded-full px-4 py-2.5 text-sm font-semibold transition-colors ${active ? 'bg-secondary text-primary' : 'text-slate-600 hover:bg-slate-100 hover:text-primary'}`}
+                        >
+                            {title}
+                        </Link>
+                    </li>
+                )
+            })}
+        </ul>
+    )
 
     return (
-        <>
-            <header className="z-20 relative w-full bg-blue-500 md:bg-gray-100 text-red-700 border-b-red-500 border-b-2 md:border-none py-2">
-                <div className="container mx-auto px-4 flex items-center justify-between">
-                    <div className="flex md:w-3/12 justify-start items-center">
-                        <Link href="/">
-                            <Image src={ImgLogo} className="hidden md:block w-36" alt="" />
-                            <Image src={ImgLogoWhite} className="block md:hidden w-32 " alt="" />
+        <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/95 backdrop-blur-xl">
+            <div className="mx-auto max-w-7xl px-4 sm:px-6">
+                <div className="flex min-h-[76px] items-center gap-4 lg:gap-8">
+                    <Link href="/" aria-label="Acha Cursos — página inicial" className="shrink-0">
+                        <Image src={ImgLogo} width={176} height={64} className="h-12 w-auto" alt="Acha Cursos" priority />
+                    </Link>
+
+                    <div className="hidden min-w-0 flex-1 md:block">
+                        <SearchBar />
+                    </div>
+
+                    <div className="ml-auto hidden items-center gap-5 md:flex">
+                        <Link href="/duvidas" className="flex items-center gap-2 text-sm font-medium text-slate-600 transition-colors hover:text-primary">
+                            <FontAwesomeIcon icon={faCircleQuestion} className="text-primary" />
+                            <span>Dúvidas</span>
+                        </Link>
+                        <Link href="/contato" className="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary/90">
+                            <FontAwesomeIcon icon={faWhatsapp} />
+                            <span>Fale conosco</span>
                         </Link>
                     </div>
-                    <div className={"block md:flex md:w-6/12 bg-blue-500 md:!bg-transparent justify-center fixed md:relative top-0 md:top-auto h-screen md:h-auto w-full md:bg-none pt-20 md:pt-0 px-4 md:px-0 z-50 md:z-auto text-center md:text-left text-xl md:text-base  transition-all md:transition-none duration-300 ease-in-out md:!left-0 " + menuSearchBar}>
-                        <div className="button-close absolute block md:hidden top-0 right-0 px-4 py-2 my-2 mx-4 text-3xl bg-red-700 hover:bg-red-800 rounded-md text-white transition-colors" onClick={menuSearch}>
-                            <FontAwesomeIcon icon={faXmark} />
-                        </div>
-                        <div id="search_widget" className="w-full relative" data-search-controller-url="/pesquisa">
-                            <SearchBar />
-                        </div>
-                    </div>
-                    <div className="flex items-center md:w-3/12 justify-end gap-1 md:gap-2 md:text-sm lg:text-base">
-                        <div className="">
-                            <Link href="/duvidas" className="mx-2 2xl:mx-4 justify-center items-center block md:flex">
-                                <div>
-                                    <FontAwesomeIcon className="text-white md:text-blue-500 md:hover:text-red-500 hover:text-red-600 text-2xl" icon={faCircleQuestion} />
-                                </div>
-                                <div className="hidden lg:block text-sm xl:text-base mx-1 xl:mx-3 uppercase">
-                                    Dúvidas
-                                </div>
-                            </Link>
-                        </div>
-                        <div className="">
-                            <Link href="/contato" className="mx-2 2xl:mx-4 justify-center items-center block md:flex">
-                                <div>
-                                    <FontAwesomeIcon className="text-white md:text-blue-500 md:hover:text-red-500 hover:text-red-600 text-2xl" icon={faWhatsapp} />
-                                </div>
-                                <div className="hidden lg:block text-sm xl:text-base mx-1 xl:mx-3 uppercase">
-                                    Contato
-                                </div>
-                            </Link>
-                        </div>
-                        <div className="flex md:hidden justify-start items-center">
-                            <div onClick={menuSearch} className="mx-4">
-                                <FontAwesomeIcon className="text-2xl text-white" icon={faMagnifyingGlass} />
-                            </div>
-                            <div onClick={menuBurger}>
-                                <div className={"hamburger hamburger--squeeze " + menuActive}>
-                                    <div className="hamburger-box">
-                                        <div className="hamburger-inner"></div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+
+                    <div className="ml-auto flex items-center gap-2 md:hidden">
+                        <button
+                            type="button"
+                            aria-label={searchOpen ? 'Fechar busca' : 'Abrir busca'}
+                            aria-expanded={searchOpen}
+                            onClick={() => {
+                                setSearchOpen((open) => !open)
+                                setMenuOpen(false)
+                            }}
+                            className="inline-flex size-10 items-center justify-center rounded-full text-primary transition-colors hover:bg-secondary"
+                        >
+                            <FontAwesomeIcon icon={searchOpen ? faXmark : faMagnifyingGlass} />
+                        </button>
+                        <button
+                            type="button"
+                            aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'}
+                            aria-expanded={menuOpen}
+                            onClick={() => setMenuOpen((open) => !open)}
+                            className="inline-flex size-10 items-center justify-center rounded-full bg-secondary text-primary transition-colors hover:bg-secondary/80"
+                        >
+                            <FontAwesomeIcon icon={menuOpen ? faXmark : faBars} />
+                        </button>
                     </div>
                 </div>
-            </header>
-            <div className={"z-10 menu bg-blue-600 md:bg-blue-500 text-white w-full md:w-auto h-screen md:h-auto fixed md:relative md:right-0 top-0 px-2 md:px-6 pt-20 md:pt-0 transition-all duration-300 ease-in-out  " + menuNavigation}>
-                <nav className="">
-                    <div className="container mx-auto px-0 md:px-4 uppercase">
-                        <ul className="z-10 top-menu flex flex-col md:flex-row justify-between md:items-center text-base lg:text-lg" id="top-menu">
-                            <li className="dropdown-item dropdown mx-2 category" id="category-12">
-                                <Link className="py-4 flex items-center md:justify-center hover:bg-red-800 px-2 lg:px-4 transition" href="/">
-                                    Início
-                                </Link>
-                            </li>
-                            <li className="dropdown-item dropdown mx-2 category" id="category-12">
-                                <Link className="py-4 flex items-center md:justify-center hover:bg-red-800 px-2 lg:px-4 transition" href="/cursos">
-                                    Cursos Online
-                                </Link>
-                            </li>
-                            <li className="dropdown-item dropdown mx-2 category" id="category-12">
-                                <Link className="py-4 flex items-center md:justify-center hover:bg-red-800 px-2 lg:px-4 transition" href="/ebooks">
-                                    E-books
-                                </Link>
-                            </li>
-                            <li className="dropdown-item dropdown mx-2 category" id="category-12">
-                                <Link className="py-4 flex items-center md:justify-center hover:bg-red-800 px-2 lg:px-4 transition" href="/presenciais">
-                                    Presenciais
-                                </Link>
-                            </li>
-                            <li className="dropdown-item dropdown mx-2 category" id="category-12">
-                                <Link className="py-4 flex items-center md:justify-center hover:bg-red-800 px-2 lg:px-4 transition" href="/faculdade">
-                                    Faculdade
-                                </Link>
-                            </li>
-                            <li className="dropdown-item dropdown mx-2 category" id="category-12">
-                                <Link className="py-4 flex items-center md:justify-center hover:bg-red-800 px-2 lg:px-4 transition" href="/profissao">
-                                    Por Profissão
-                                </Link>
-                            </li>
-                        </ul>
+
+                {searchOpen && (
+                    <div className="border-t border-slate-100 py-4 md:hidden">
+                        <SearchBar />
                     </div>
-                </nav>
+                )}
             </div>
-        </>
-    );
+
+            <nav aria-label="Navegação principal" className="border-t border-slate-100">
+                <div className="mx-auto hidden max-w-7xl px-4 sm:px-6 lg:block">
+                    {renderNavigation()}
+                </div>
+                {menuOpen && <div className="mx-auto max-w-7xl px-4 pb-4 sm:px-6 lg:hidden">{renderNavigation(true)}</div>}
+            </nav>
+        </header>
+    )
 }
-export default Menu;

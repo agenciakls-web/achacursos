@@ -1,14 +1,15 @@
 
 
-function FooterCopyright () {
+function FooterCopyright() {
     return (
-        <div className="bg-red-800">
+        <div className="bg-slate-950">
             <div className="container mx-auto px-4">
-                <div className="text-center text-white py-3 text-sm md:text-base uppercase">
-                    Acha Cursos - Todos os direitos Reservados
-                </div>
+                <p className="py-4 text-center text-xs text-slate-300 sm:text-sm">
+                    © {new Date().getFullYear()} Acha Cursos. Todos os direitos reservados.
+                </p>
             </div>
         </div>
-    );
+    )
 }
-export default FooterCopyright;
+
+export default FooterCopyright

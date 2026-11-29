@@ -1,39 +1,43 @@
-import axios from "axios";
-import Link, { LinkProps } from "next/link";
-import { AnchorHTMLAttributes } from "react";
+import axios from 'axios'
+import Link, { type LinkProps } from 'next/link'
+import type { ReactNode } from 'react'
 
 interface TagSingleProps extends LinkProps {
-    children: String;
-}
-interface tagInfo {
-    id: string;
-    title: string;
-    slug: string;
+    children: ReactNode
 }
 
-function TagSingle({children, href}:TagSingleProps ) {
+interface TagInfo {
+    id: string
+    title: string
+    slug: string
+}
+
+function TagSingle({ children, href }: TagSingleProps) {
     return (
-        <div>
-            <Link href={href}>
-                <span className="inline-block my-1 mx-1 md:mx-0 md:my-2 py-2 px-2 md:px-4 text-xs md:text-lg border md:border-2 border-blue-500 hover:bg-blue-500 text-blue-500 hover:text-white transition-all font-bold">
-                    {children}
-                </span>
-            </Link>
-        </div>
+        <Link href={href} className="rounded-full border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-600 transition-colors hover:border-primary hover:bg-secondary hover:text-primary sm:text-sm">
+            {children}
+        </Link>
     )
 }
+
 export default async function BlogTags() {
-    const tags = await axios.get(process.env.local_api + "tags/find");
+    let tags: TagInfo[] = []
+
+    try {
+        const response = await axios.get(process.env.local_api + 'tags/find')
+        tags = Array.isArray(response.data) ? response.data : []
+    } catch {
+        return null
+    }
+
+    if (tags.length === 0) return null
+
     return (
-        <div className="mb-2 md:mb-10">
-            <h3 className="text-xl my-2 font-medium text-blue-500 uppercase">Tags</h3>
-            <div className="my-2 flex flex-wrap md:block">
-                {
-                    tags.data.map((tagSingle:tagInfo) => (
-                        <TagSingle key={tagSingle.id} href={"/tag/" + tagSingle.slug}>{tagSingle.title}</TagSingle>
-                    ))
-                }
+        <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm" aria-labelledby="course-tags-heading">
+            <h2 id="course-tags-heading" className="mb-3 text-sm font-bold text-slate-900">Temas populares</h2>
+            <div className="flex flex-wrap gap-2">
+                {tags.map((tag) => <TagSingle key={tag.id} href={`/tag/${tag.slug}`}>{tag.title}</TagSingle>)}
             </div>
-        </div>
+        </section>
     )
 }
