@@ -22,7 +22,7 @@ export default function Page(props: any) {
                     <Suspense fallback={<LoadingTags />}><ProdutosTags /></Suspense>
                 </aside>
                 <div className="min-w-0">
-                    <Suspense fallback={<LoadingCursos />}><ListData {...props} /></Suspense>
+                    <Suspense fallback={<LoadingCursos />}><ListData {...props} categorySlug="faculdade" /></Suspense>
                 </div>
             </div>
         </>

@@ -1,7 +1,13 @@
 import Image from 'next/image'
 import Link from 'next/link'
+import { ArrowRight } from 'lucide-react'
+import type { ProductCatalogItem } from '@/lib/catalog'
+import { formatCurrency, getDisplayPrice } from '@/lib/formatCurrency'
 
-export default function ProductList({ content }: { content: any }) {
+export default function ProductList({ content }: { content: ProductCatalogItem }) {
+    const displayPrice = getDisplayPrice(content.price, content.priceDiscount)
+    const hasDiscount = Number(content.priceDiscount) > 0 && Number(content.priceDiscount) < Number(content.price)
+
     return (
         <article className="h-full p-2">
             <Link
@@ -21,6 +27,7 @@ export default function ProductList({ content }: { content: any }) {
                             {content.category.title}
                         </span>
                     )}
+                    {content.isExample && <span className="absolute right-4 top-4 rounded-full bg-slate-950/75 px-3 py-1.5 text-[11px] font-semibold text-white backdrop-blur">Exemplo</span>}
                 </div>
                 <div className="flex flex-1 flex-col p-5 sm:p-6">
                     <p className="text-xs font-semibold uppercase tracking-[0.12em] text-accent">{content.subtitle}</p>
@@ -30,9 +37,12 @@ export default function ProductList({ content }: { content: any }) {
                     <div className="mt-auto flex items-end justify-between gap-3 pt-6">
                         <div>
                             <p className="text-xs text-muted-foreground">A partir de</p>
-                            <p className="mt-1 text-lg font-bold text-primary">R$ {content.price}</p>
+                            {hasDiscount && <p className="mt-1 text-xs text-slate-500 line-through">{formatCurrency(content.price)}</p>}
+                            <p className="mt-1 text-lg font-bold text-primary">{formatCurrency(displayPrice)}</p>
                         </div>
-                        <span aria-hidden="true" className="inline-flex size-10 items-center justify-center rounded-full bg-secondary text-lg text-primary transition-transform group-hover:translate-x-1">→</span>
+                        <span aria-hidden="true" className="inline-flex size-10 items-center justify-center rounded-full bg-secondary text-primary transition-transform group-hover:translate-x-1">
+                            <ArrowRight className="size-5" />
+                        </span>
                     </div>
                 </div>
             </Link>

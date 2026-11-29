@@ -1,5 +1,6 @@
 export interface SearchParams {
-    s: string;
+    s?: string;
+    page?: string;
 }
 
 export interface Params {

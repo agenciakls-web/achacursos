@@ -1,20 +1,18 @@
-import axios from 'axios';
-import { Params } from '../Types/searchParams';
-import NotFoundComponent from '../estrutura/notFoundComponent';
-import ProductSingleContent from './ProductSingleContent';
+import { Params } from '../Types/searchParams'
+import NotFoundComponent from '../estrutura/notFoundComponent'
+import ProductSingleContent from './ProductSingleContent'
+import { getProductBySlug } from '@/lib/catalog'
 
 export default async function ProductSingle({ params }: { params: Promise<Params> }) {
-    const { slug } = await params;
-    try {
-        const response = await axios.get(`${process.env.local_api}cursos/single`, {
-            params: { slug: slug || "" },
-        })
+    const { slug } = await params
 
-        if (!response.data) return <NotFoundComponent />
+    try {
+        const product = await getProductBySlug(slug || '')
+        if (!product) return <NotFoundComponent />
 
         return (
             <div className="container mx-auto px-4">
-                <ProductSingleContent data={response.data} />
+                <ProductSingleContent data={product} />
             </div>
         )
     } catch {

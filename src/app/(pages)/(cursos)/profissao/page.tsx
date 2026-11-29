@@ -1,4 +1,8 @@
 
+import React, { Suspense } from 'react'
+import ListData from '@/app/Parts/cursos/listData'
+import { SearchParams } from '@/app/Parts/Types/searchParams'
+import { LoadingCursos } from '@/app/Parts/Utils/loading'
 import BannerTitle from '@/app/Parts/estrutura/BannerTitle'
 
 const listaProfissoes = [
@@ -107,11 +111,22 @@ export const metadata = {
     description: 'Explore áreas profissionais e encontre uma formação alinhada aos seus interesses.',
 }
 
-export default function Page() {
+export default function Page({ searchParams }: { searchParams: Promise<SearchParams> }) {
     return (
         <>
             <BannerTitle Title="Cursos por profissão" Description="Descubra caminhos de aprendizado em diferentes áreas e encontre uma carreira que combine com você." />
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
+            <section className="mb-12" aria-labelledby="professional-courses-heading">
+                <div className="mb-5">
+                    <p className="text-xs font-bold uppercase tracking-[0.16em] text-accent">Formações em destaque</p>
+                    <h2 id="professional-courses-heading" className="mt-2 text-2xl font-bold tracking-tight text-slate-950">Aprenda para sua próxima oportunidade</h2>
+                </div>
+                <Suspense fallback={<LoadingCursos />}>
+                    <ListData categorySlug="profissao" searchParams={searchParams} />
+                </Suspense>
+            </section>
+            <section aria-labelledby="professional-areas-heading">
+                <h2 id="professional-areas-heading" className="mb-5 text-xl font-bold tracking-tight text-slate-950">Explore áreas profissionais</h2>
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
                 {listaProfissoes.map((singleProfissao) => (
                     <div key={singleProfissao.slug} className="group rounded-2xl border border-slate-200 bg-white px-4 py-4 text-sm font-medium text-slate-700 shadow-sm transition-all hover:-translate-y-0.5 hover:border-primary/30 hover:text-primary hover:shadow-md sm:text-base">
                         <span className="flex items-center justify-between gap-3">
@@ -120,7 +135,8 @@ export default function Page() {
                         </span>
                     </div>
                 ))}
-            </div>
+                </div>
+            </section>
         </>
     )
 }
