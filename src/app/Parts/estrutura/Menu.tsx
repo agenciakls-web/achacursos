@@ -31,7 +31,7 @@ export default function Menu() {
     }
 
     const renderNavigation = (mobile = false) => (
-        <ul className={mobile ? 'flex flex-col gap-1 py-2' : 'flex items-center gap-1'}>
+        <ul className={mobile ? 'flex flex-col gap-1 py-2' : 'flex flex-wrap items-center gap-1'}>
             {navigation.map(({ title, href }) => {
                 const active = href === '/' ? pathname === '/' : pathname.startsWith(href)
                 return (
@@ -40,7 +40,7 @@ export default function Menu() {
                             href={href}
                             aria-current={active ? 'page' : undefined}
                             onClick={closeMenu}
-                            className={`block rounded-full px-4 py-2.5 text-sm font-semibold transition-colors ${active ? 'bg-secondary text-primary' : 'text-slate-600 hover:bg-slate-100 hover:text-primary'}`}
+                            className={`block rounded-full px-4 py-2.5 text-sm font-semibold transition-colors md:px-2.5 md:py-2 md:text-xs lg:px-3 lg:text-sm ${active ? 'bg-secondary text-primary' : 'text-slate-600 hover:bg-slate-100 hover:text-primary'}`}
                         >
                             {title}
                         </Link>
@@ -96,7 +96,7 @@ export default function Menu() {
                                 setMenuOpen((open) => !open)
                                 setSearchOpen(false)
                             }}
-                            className="inline-flex size-10 items-center justify-center rounded-full bg-secondary text-primary transition-colors hover:bg-secondary/80"
+                            className="inline-flex size-10 items-center justify-center rounded-full bg-secondary text-primary transition-colors hover:bg-secondary/80 md:hidden"
                         >
                             {menuOpen ? <X aria-hidden="true" className="size-5" /> : <MenuIcon aria-hidden="true" className="size-5" />}
                         </button>
@@ -111,11 +111,21 @@ export default function Menu() {
             </div>
 
             <nav aria-label="Navegação principal" className="border-t border-slate-100">
-                <div className="mx-auto hidden max-w-7xl px-4 sm:px-6 xl:block">
+                <div className="mx-auto hidden max-w-7xl items-center justify-between gap-3 px-4 py-2 sm:px-6 md:flex xl:py-0">
                     {renderNavigation()}
+                    <div className="hidden shrink-0 items-center gap-4 lg:flex xl:hidden">
+                        <Link href="/duvidas" className="flex items-center gap-2 text-sm font-medium text-slate-600 transition-colors hover:text-primary">
+                            <FontAwesomeIcon icon={faCircleQuestion} className="text-primary" />
+                            <span>Dúvidas</span>
+                        </Link>
+                        <Link href="/contato" className="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary/90">
+                            <FontAwesomeIcon icon={faWhatsapp} />
+                            <span>Fale conosco</span>
+                        </Link>
+                    </div>
                 </div>
                 {menuOpen && (
-                    <div id="mobile-navigation" className="mx-auto max-w-7xl px-4 pb-4 sm:px-6 xl:hidden">
+                    <div id="mobile-navigation" className="mx-auto max-w-7xl px-4 pb-4 sm:px-6 md:hidden">
                         {renderNavigation(true)}
                         <div className="flex flex-wrap gap-2 border-t border-slate-100 pt-3">
                             <Link href="/duvidas" onClick={closeMenu} className="rounded-full px-4 py-2.5 text-sm font-semibold text-slate-600 transition-colors hover:bg-slate-100 hover:text-primary">Dúvidas</Link>
