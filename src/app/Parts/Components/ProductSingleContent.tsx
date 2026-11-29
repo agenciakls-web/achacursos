@@ -1,8 +1,8 @@
 import Image from 'next/image'
-import Link from 'next/link'
 import { Tag } from 'lucide-react'
 import type { ProductCatalogItem } from '@/lib/catalog'
 import { formatCurrency, getDisplayPrice } from '@/lib/formatCurrency'
+import ContentLinks from '@/app/Parts/dados/contentLinks'
 
 export default function ProductSingleContent({ data }: { data: ProductCatalogItem }) {
     const displayPrice = getDisplayPrice(data.price, data.priceDiscount)
@@ -33,7 +33,7 @@ export default function ProductSingleContent({ data }: { data: ProductCatalogIte
                 </div>
                 <div className="flex shrink-0 items-center gap-3 sm:flex-col sm:items-end">
                     <p className="text-sm font-medium text-muted-foreground">Precisa de ajuda?</p>
-                    <Link href="/contato" className="inline-flex items-center justify-center rounded-full border border-primary/20 px-4 py-2 text-sm font-semibold text-primary transition-colors hover:bg-secondary">Fale conosco</Link>
+                    <a href={ContentLinks.whatsappForCourse(data.title)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center rounded-full border border-primary/20 px-4 py-2 text-sm font-semibold text-primary transition-colors hover:bg-secondary">Fale conosco</a>
                 </div>
             </header>
 
@@ -63,7 +63,7 @@ export default function ProductSingleContent({ data }: { data: ProductCatalogIte
                                 {safeProductUrl ? (
                                     <a href={safeProductUrl} target="_blank" rel="noopener noreferrer" className="inline-flex w-full items-center justify-center rounded-full bg-primary px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-primary/90">Ver oferta</a>
                                 ) : (
-                                    <Link href="/contato" className="inline-flex w-full items-center justify-center rounded-full bg-primary px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-primary/90">Fale com a equipe</Link>
+                                    <a href={ContentLinks.whatsappForCourse(data.title)} target="_blank" rel="noopener noreferrer" className="inline-flex w-full items-center justify-center rounded-full bg-primary px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-primary/90">Fale com a equipe</a>
                                 )}
                             </div>
                         </div>

@@ -25,7 +25,7 @@ export default function Page() {
                     <h2 id="contact-options-heading" className="mt-3 text-2xl font-bold">Outras formas de contato</h2>
                     <p className="mt-3 text-sm leading-6 text-slate-300">Escolha o canal que funciona melhor para você.</p>
                     <div className="mt-6 flex flex-col gap-3">
-                        <a href={ContentLinks.whatsapp} className="group flex items-center gap-4 rounded-2xl border border-white/10 bg-white/5 p-4 transition-colors hover:bg-white/10">
+                        <a href={ContentLinks.whatsapp} target="_blank" rel="noopener noreferrer" className="group flex items-center gap-4 rounded-2xl border border-white/10 bg-white/5 p-4 transition-colors hover:bg-white/10">
                             <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-white/10 text-xl text-emerald-300"><FontAwesomeIcon icon={faWhatsapp} /></span>
                             <span className="min-w-0">
                                 <span className="block text-xs font-semibold uppercase tracking-wide text-slate-300">WhatsApp</span>
