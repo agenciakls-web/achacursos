@@ -92,7 +92,7 @@ export default function SearchBar({ variant = 'header', initialQuery = '' }: Sea
                     aria-label={compact ? 'Pesquisar em todas as categorias' : 'Buscar no catálogo'}
                     className={compact
                         ? 'inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary text-white transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2'
-                        : 'absolute right-2.5 top-1/2 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-primary text-white transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2'}
+                        : 'absolute right-1 top-1/2 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-primary text-white transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2'}
                 >
                     <Search aria-hidden="true" className="h-4 w-4" strokeWidth={2} />
                 </button>

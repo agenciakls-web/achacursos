@@ -1,4 +1,5 @@
 import { Skeleton } from "@/components/ui/skeleton"
+import ContentLinks from "../dados/contentLinks"
 
 export function LoadingSingleCurso() {
     return (
@@ -91,11 +92,9 @@ export function LoadingSingle() {
                         <span className="hidden sm:block">Está com dúvida?</span>
                         <span className="block sm:hidden">Dúvidas?</span>
                     </p>
-                    <a href="/contato">
-                        <button type="button" className="bg-blue-500 hover:bg-blue-600 text-gray-100 font-medium rounded-full my-2 py-2 px-4 block text-xs md:text-sm mx-auto uppercase">
-                            <span className="hidden sm:block">Fale Conosco</span>
-                            <span className="block sm:hidden">Contato</span>
-                        </button>
+                    <a href={ContentLinks.whatsapp} target="_blank" rel="noopener noreferrer" className="bg-primary hover:bg-primary/90 text-white font-medium rounded-full my-2 py-2 px-4 block text-xs md:text-sm mx-auto uppercase">
+                        <span className="hidden sm:block">Fale Conosco</span>
+                        <span className="block sm:hidden">Contato</span>
                     </a>
                 </div>
             </div>

@@ -10,7 +10,7 @@ export default function Banner() {
                     <span className="mb-5 inline-flex items-center rounded-full bg-secondary px-3.5 py-2 text-xs font-bold uppercase tracking-[0.14em] text-primary">
                         Aprenda no seu ritmo
                     </span>
-                    <h1 className="max-w-xl text-4xl font-bold leading-[1.08] tracking-tight text-slate-950 sm:text-5xl md:text-4xl lg:text-[3.5rem]">
+                    <h1 className="max-w-xl text-4xl font-bold leading-[1.16] tracking-tight text-slate-950 sm:text-5xl md:text-4xl lg:text-[3.25rem] lg:leading-[1.22]">
                         Aprenda hoje. <span className="text-primary">Abra novos caminhos.</span>
                     </h1>
                     <p className="mt-5 max-w-lg text-base leading-7 text-muted-foreground sm:text-lg md:text-base lg:text-lg">

@@ -9,6 +9,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import SearchBar from './SearchBar'
+import ContentLinks from '../dados/contentLinks'
 import ImgLogo from '../../../../public/img/logo.png'
 
 const navigation = [
@@ -67,10 +68,10 @@ export default function Menu() {
                             <FontAwesomeIcon icon={faCircleQuestion} className="text-primary" />
                             <span>Dúvidas</span>
                         </Link>
-                        <Link href="/contato" className="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary/90">
+                        <a href={ContentLinks.whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary/90">
                             <FontAwesomeIcon icon={faWhatsapp} />
                             <span>Fale conosco</span>
-                        </Link>
+                        </a>
                     </div>
 
                     <div className="ml-auto flex items-center gap-2 xl:hidden">
@@ -118,10 +119,10 @@ export default function Menu() {
                             <FontAwesomeIcon icon={faCircleQuestion} className="text-primary" />
                             <span>Dúvidas</span>
                         </Link>
-                        <Link href="/contato" className="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary/90">
+                        <a href={ContentLinks.whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary/90">
                             <FontAwesomeIcon icon={faWhatsapp} />
                             <span>Fale conosco</span>
-                        </Link>
+                        </a>
                     </div>
                 </div>
                 {menuOpen && (
@@ -129,10 +130,10 @@ export default function Menu() {
                         {renderNavigation(true)}
                         <div className="flex flex-wrap gap-2 border-t border-slate-100 pt-3">
                             <Link href="/duvidas" onClick={closeMenu} className="rounded-full px-4 py-2.5 text-sm font-semibold text-slate-600 transition-colors hover:bg-slate-100 hover:text-primary">Dúvidas</Link>
-                            <Link href="/contato" onClick={closeMenu} className="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary/90">
+                            <a href={ContentLinks.whatsapp} target="_blank" rel="noopener noreferrer" onClick={closeMenu} className="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary/90">
                                 <FontAwesomeIcon icon={faWhatsapp} />
                                 Fale conosco
-                            </Link>
+                            </a>
                         </div>
                     </div>
                 )}
