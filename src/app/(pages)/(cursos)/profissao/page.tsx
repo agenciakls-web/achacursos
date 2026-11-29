@@ -1,4 +1,6 @@
 
+import BannerTitle from '@/app/Parts/estrutura/BannerTitle'
+
 const listaProfissoes = [
     { title: 'Administração', slug: 'administracao' },
     { title: 'Administração Pública', slug: 'administracao-publica' },
@@ -98,14 +100,25 @@ const listaProfissoes = [
     { title: 'Teatro', slug: 'teatro' },
     { title: 'Teologia', slug: 'teologia' },
     { title: 'Turismo', slug: 'turismo' },
-];
+ ];
+
+export const metadata = {
+    title: 'Cursos por profissão',
+    description: 'Explore áreas profissionais e encontre uma formação alinhada aos seus interesses.',
+}
 
 export default function Page() {
     return (
         <>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-3">
+            <BannerTitle Title="Cursos por profissão" Description="Descubra caminhos de aprendizado em diferentes áreas e encontre uma carreira que combine com você." />
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
                 {listaProfissoes.map((singleProfissao) => (
-                    <div key={singleProfissao.slug} className="text-blue-500 bg-gray-100 rounded-lg p-3 text-center text-xs sm:text-base">{singleProfissao.title}</div>
+                    <div key={singleProfissao.slug} className="group rounded-2xl border border-slate-200 bg-white px-4 py-4 text-sm font-medium text-slate-700 shadow-sm transition-all hover:-translate-y-0.5 hover:border-primary/30 hover:text-primary hover:shadow-md sm:text-base">
+                        <span className="flex items-center justify-between gap-3">
+                            {singleProfissao.title.trim()}
+                            <span aria-hidden="true" className="text-primary transition-transform group-hover:translate-x-1">→</span>
+                        </span>
+                    </div>
                 ))}
             </div>
         </>

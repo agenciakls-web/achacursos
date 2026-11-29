@@ -1,19 +1,18 @@
-import React from 'react';
-interface bannerInfo {
+interface BannerInfo {
     Title: string
+    Description?: string
 }
 
-const BannerTitle = (Props: bannerInfo) => {
+export default function BannerTitle({ Title, Description }: BannerInfo) {
     return (
-        <div className="banner bg-gray-100 bg-cover bg-center min-h-[6rem] sm:min-h-[8rem] md:min-h-[8rem] lg:min-h-[10rem] xl:min-h-[12rem] 2xl:min-h-[16rem] py-8 flex justify-center items-center" style={{backgroundImage: 'url(img/background-banner.jpg)'}}>
-            <div
-                className="text-sm md:text-xl text-black rounded-xl flex align-items justify-center h-full flex-col max-w-xl text-center">
-                <h2 className="text-white text-3xl md:text-3xl lg:text-4xl uppercase leading-tight font-bold my-2 md:my-2 ">
-                    <span className="text-blue-500">{Props.Title}</span>
-                </h2>
+        <header className="relative mb-8 overflow-hidden rounded-3xl bg-primary px-6 py-10 text-white sm:px-10 md:mb-10 md:py-14">
+            <div aria-hidden="true" className="absolute -right-16 -top-24 size-72 rounded-full border-[36px] border-white/10" />
+            <div aria-hidden="true" className="absolute -bottom-40 right-1/4 size-72 rounded-full bg-white/5" />
+            <div className="relative max-w-2xl">
+                <p className="text-xs font-bold uppercase tracking-[0.18em] text-white/70">Acha Cursos</p>
+                <h1 className="mt-3 text-3xl font-bold leading-tight tracking-tight sm:text-4xl md:text-5xl">{Title}</h1>
+                {Description && <p className="mt-4 max-w-xl text-sm leading-7 text-white/80 sm:text-base">{Description}</p>}
             </div>
-        </div>
-    );
+        </header>
+    )
 }
-
-export default BannerTitle;
