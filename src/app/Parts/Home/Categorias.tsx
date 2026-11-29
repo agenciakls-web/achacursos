@@ -33,8 +33,8 @@ export default async function Categorias() {
                             className="group flex min-h-44 flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/25 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 sm:min-h-48 sm:rounded-3xl sm:p-6"
                         >
                             <span className="flex items-start justify-between gap-3">
-                                <span className="inline-flex size-12 items-center justify-center rounded-2xl bg-secondary text-primary transition-colors group-hover:bg-primary group-hover:text-white">
-                                    <Icon aria-hidden="true" className="size-5" strokeWidth={1.8} />
+                                <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-secondary text-primary transition-colors group-hover:bg-primary group-hover:text-white">
+                                    <Icon aria-hidden="true" className="h-4 w-4" strokeWidth={1.8} />
                                 </span>
                                 <ArrowUpRight aria-hidden="true" className="size-5 text-slate-400 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary" />
                             </span>
